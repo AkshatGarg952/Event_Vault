@@ -18,7 +18,11 @@ app.get('/api/overview', asyncRoute(async (_req, res) => {
 app.get('/api/events', asyncRoute(async (req, res) => {
   const filter = {};
   if (req.query.status) filter['deliveries.status'] = req.query.status;
-  if (req.query.q) filter.$or = [{ type: new RegExp(String(req.query.q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }, { source: new RegExp(String(req.query.q), 'i') }];
+  if (req.query.q) {
+    const escaped = String(req.query.q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rx = new RegExp(escaped, 'i');
+    filter.$or = [{ type: rx }, { source: rx }];
+  }
   const events = await Event.find(filter).sort({ createdAt: -1 }).limit(Math.min(Number(req.query.limit) || 100, 300)).lean();
   res.json(events);
 }));
