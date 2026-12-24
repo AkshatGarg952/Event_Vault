@@ -21,7 +21,7 @@ const worker = new Worker(queueName, async job => {
   const { eventId, destinationId, generation } = job.data;
   const event = await Event.findById(eventId).lean();
   const delivery = event?.deliveries.find(d => String(d.destinationId) === destinationId && d.generation === generation);
-  if (!event || !delivery || delivery.status === 'delivered') return;
+  if (!event || !delivery || delivery.status === 'delivered' || delivery.status === 'failed') return;
   const startedAt = new Date();
   const destinationObjectId = new mongoose.Types.ObjectId(destinationId);
   await Event.updateOne({ _id: eventId }, { $set: { 'deliveries.$[d].status': 'delivering', 'deliveries.$[d].updatedAt': startedAt } }, { arrayFilters: [{ 'd.destinationId': destinationObjectId, 'd.generation': generation }] });
