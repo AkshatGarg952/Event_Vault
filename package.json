@@ -1,0 +1,13 @@
+{
+  "name": "relayroom",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["web", "server"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,cyan \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start:api": "npm run start -w server",
+    "start:worker": "npm run worker -w server"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
