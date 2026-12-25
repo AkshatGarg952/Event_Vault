@@ -22,6 +22,15 @@ The API seeds three made-up destinations on first startup. Their simulator modes
 - Deploy `server` again as a Render background worker using `npm run worker`.
 - Set `MONGODB_URI`, `REDIS_URL`, `API_PUBLIC_URL`, `WEB_ORIGIN`, and optionally `WORKER_CONCURRENCY` on both Render services.
 
+## Testing
+
+With the API and worker running locally against MongoDB and Redis:
+
+```bash
+npm run build
+node --test server/test/reliability.test.js
+```
+
 ## Known limitations
 
 - The demo currently uses built-in simulated receivers. External destination URLs, signing secrets, authentication, and per-destination configuration are not implemented.
