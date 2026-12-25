@@ -2,6 +2,6 @@
   "name": "relayroom-server",
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "node --watch src/api.js", "start": "node src/api.js", "worker": "node src/worker.js" },
+  "scripts": { "dev": "node --watch src/api.js", "start": "node src/worker.js & node src/api.js", "worker": "node src/worker.js" },
   "dependencies": { "bullmq": "^5.34.10", "cors": "^2.8.5", "dotenv": "^16.4.7", "express": "^4.21.2", "mongoose": "^8.9.5", "ioredis": "^5.4.2" }
 }
